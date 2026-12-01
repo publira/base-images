@@ -38,7 +38,7 @@ ARG GCLOUD_VERSION=594.0.1
 # renovate: datasource=github-releases depName=cli/cli versioning=semver-coerced
 ARG GITHUB_CLI_VERSION=2.106.0
 # renovate: datasource=npm depName=pnpm
-ARG PNPM_VERSION=12.23.0
+ARG PNPM_VERSION=12.24.0
 
 # AI agent CLIs
 # renovate: datasource=npm depName=@openai/codex
