@@ -20,7 +20,7 @@ ARG MIGRATE_VERSION=4.20.1
 # renovate: datasource=github-releases depName=golangci/golangci-lint versioning=semver-coerced
 ARG GOLANGCI_LINT_VERSION=2.15.0
 # renovate: datasource=github-releases depName=koalaman/shellcheck versioning=semver-coerced
-ARG SHELLCHECK_VERSION=0.11.0
+ARG SHELLCHECK_VERSION=0.12.0
 # renovate: datasource=github-releases depName=mvdan/sh versioning=semver-coerced
 ARG SHFMT_VERSION=3.15.0
 # renovate: datasource=github-releases depName=rhysd/actionlint versioning=semver-coerced
