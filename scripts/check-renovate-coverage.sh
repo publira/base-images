@@ -60,8 +60,7 @@ fi
 # which is what "config:best-practices" expects in order to update them.
 while IFS= read -r workflow; do
   while IFS= read -r uses_line; do
-    if ! printf '%s\n' "$uses_line" \
-      | grep --quiet --extended-regexp 'uses: [^@]+@[0-9a-f]{40} # v?[0-9]+'; then
+    if ! grep --quiet --extended-regexp 'uses: [^@]+@[0-9a-f]{40} # v?[0-9]+' <<<"$uses_line"; then
       fail "$workflow does not pin an action to a commit with a version comment:${uses_line#*uses:}"
     fi
   done < <(grep --extended-regexp '^\s*uses: [^.]' "$workflow")
