@@ -6,7 +6,7 @@ ARG GO_VERSION=1.27.5
 # renovate: datasource=flutter-version depName=flutter
 ARG FLUTTER_VERSION=3.50.2
 # renovate: datasource=node-version depName=node
-ARG NODE_VERSION=26.14.0
+ARG NODE_VERSION=26.15.0
 
 # CLI tools
 # renovate: datasource=github-releases depName=go-task/task versioning=semver-coerced
