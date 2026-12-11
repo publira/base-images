@@ -4,7 +4,7 @@ FROM mcr.microsoft.com/devcontainers/base:2.2.7-trixie@sha256:41ff7ce12ec45f2704
 # renovate: datasource=golang-version depName=go
 ARG GO_VERSION=1.27.5
 # renovate: datasource=flutter-version depName=flutter
-ARG FLUTTER_VERSION=3.50.2
+ARG FLUTTER_VERSION=3.50.3
 # renovate: datasource=node-version depName=node
 ARG NODE_VERSION=26.15.0
 
