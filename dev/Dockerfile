@@ -36,7 +36,7 @@ ARG AWS_CLI_VERSION=2.44.1
 # renovate: datasource=custom.google-cloud-cli depName=google-cloud-cli
 ARG GCLOUD_VERSION=596.0.0
 # renovate: datasource=github-releases depName=cli/cli versioning=semver-coerced
-ARG GITHUB_CLI_VERSION=2.107.0
+ARG GITHUB_CLI_VERSION=2.108.0
 # renovate: datasource=npm depName=pnpm
 ARG PNPM_VERSION=12.29.0
 
