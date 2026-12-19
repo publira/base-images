@@ -34,7 +34,7 @@ ARG OSV_SCANNER_VERSION=2.8.0
 # renovate: datasource=github-tags depName=aws/aws-cli versioning=semver-coerced
 ARG AWS_CLI_VERSION=2.44.3
 # renovate: datasource=custom.google-cloud-cli depName=google-cloud-cli
-ARG GCLOUD_VERSION=596.0.0
+ARG GCLOUD_VERSION=596.0.1
 # renovate: datasource=github-releases depName=cli/cli versioning=semver-coerced
 ARG GITHUB_CLI_VERSION=2.108.0
 # renovate: datasource=npm depName=pnpm
