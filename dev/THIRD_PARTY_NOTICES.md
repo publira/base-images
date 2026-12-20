@@ -73,5 +73,6 @@ The Google Cloud CLI has no public source repository. Its Python source ships
 in Google's versioned release archive, linked above. The Python source is the
 same in the archive for each architecture; only the prebuilt helpers differ.
 The license files of its bundled third-party code are kept under
-`/usr/local/google-cloud-sdk`. The image removes the Python interpreter bundled
+`~/.local/share/tool-install/gcloud/current/google-cloud-sdk`.
+The image removes the Python interpreter bundled
 in the x86_64 archive and runs the CLI on Debian's `python3` instead.

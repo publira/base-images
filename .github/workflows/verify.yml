@@ -83,3 +83,23 @@ jobs:
         run: |
           ./scripts/collect-corresponding-source.sh \
             --output "${{ runner.temp }}/corresponding-source"
+
+  tools:
+    name: Test CLI installation on ${{ matrix.runner }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-26.04, ubuntu-26.04-arm]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build and verify pinned versions
+        run: docker build --tag base-images-test dev
+      - name: Check command resolution and offline replacement safety
+        run: docker run --rm --network none -i base-images-test bash <scripts/test-tool-install.sh

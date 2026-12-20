@@ -15,16 +15,34 @@ This project is licensed under the [Apache License 2.0](LICENSE).
 - Node.js with a preinstalled pnpm, AWS CLI, Google Cloud CLI, GitHub CLI,
   Codex, and Grok Build
 
-Every tool is installed directly by
-[`dev/Dockerfile`](dev/Dockerfile). The image can be consumed
-by setting it as a Dev Container `image`.
+Use the image as the Dev Container `image`.
+
+## Installing CLI tools
+
+Run `tool-install` as the container user to install or replace a command.
+Omit the version or use `@latest` for the latest stable release. An exact
+version also works for downgrades. Repeating the same version skips installation.
+
+```sh
+tool-install codex
+tool-install grok@latest
+tool-install aws@2.44.5
+```
+
+The image uses the same installer for `task`, `sqlc`, `buf`, `migrate`,
+`golangci-lint`, `shellcheck`, `shfmt`, `actionlint`, `wait4x`, `trivy`,
+`osv-scanner`, `aws`, `gcloud`, `gh`, `pnpm`, `codex`, and `grok`.
+Commands live in `~/.local/bin`. Multi-file installations use
+`${XDG_DATA_HOME:-$HOME/.local/share}/tool-install`. pnpm still honors the
+project packageManager field. Published notices and attestations describe
+the versions built into the image before any local changes.
 
 ## Claude Code
 
 Claude Code is deliberately not included. Anthropic distributes it under
 commercial terms and does not provide an express permission to redistribute
-the CLI in this public image. Install it separately with Anthropic's official
-native installer in the consuming Dev Container.
+the CLI in this public image. Run `tool-install claude` inside a running
+container to use Anthropic’s native installer.
 
 ## Third-party software
 
