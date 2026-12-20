@@ -11,6 +11,7 @@ for name in task sqlc buf migrate golangci-lint shellcheck shfmt actionlint wait
   test -w "$HOME/.local/bin/$name"
 done
 bash -lic 'test "$(command -v task)" = "$HOME/.local/bin/task"'
+test -z "$(find "$HOME/.local/share/tool-install" ! -writable -print -quit)"
 sudo -n sh -c 'case "$PATH" in */home/vscode/*) exit 1 ;; esac'
 
 # A repeat must work offline. Neither an invalid input nor an unavailable

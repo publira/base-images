@@ -221,6 +221,8 @@ case "$tool" in
         ln -s "$HOME/.local/bin/claude" "$payload/bin/claude"
         ;;
     esac
+    # Some vendor libraries ship with read-only permissions.
+    chmod -R u+w "$payload"
     for name in "${commands[@]}"; do test -x "$payload/bin/$name"; done
     candidate=$payload/bin/$tool
     ;;
