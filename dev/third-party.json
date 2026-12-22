@@ -27,6 +27,15 @@
     "correspondingSource": false
   },
   {
+    "component": "Rust",
+    "buildArg": "RUST_VERSION",
+    "section": "Languages and frameworks",
+    "license": "MIT OR Apache-2.0 and third-party notices",
+    "sourceRepository": "https://github.com/rust-lang/rust",
+    "sourceTag": "{version}",
+    "correspondingSource": false
+  },
+  {
     "component": "golangci-lint",
     "buildArg": "GOLANGCI_LINT_VERSION",
     "section": "Command-line tools",
