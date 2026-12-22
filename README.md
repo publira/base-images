@@ -9,6 +9,8 @@ This project is licensed under the [Apache License 2.0](LICENSE).
 
 - Go development environment with golangci-lint, Flutter SDK, and PostgreSQL and
   Valkey clients
+- Rust toolchain with rustc, Cargo, rustfmt, and Clippy, and clang, CMake,
+  Ninja, and pkg-config for native builds
 - ShellCheck and shfmt for shell scripts
 - actionlint for GitHub Actions workflows
 - Node.js with a preinstalled pnpm, AWS CLI, Google Cloud CLI, GitHub CLI,
@@ -20,6 +22,15 @@ CLIs that belong to one project, such as code generators, migration tools, and
 scanners, are not included. Pin them in that project's `package.json` as pnpm
 `gh-release:` dependencies, so that its Dev Container and CI run the same
 version.
+
+## Rust
+
+The image installs one pinned stable release from the official distribution
+instead of rustup, so building a project never starts with a toolchain
+download. A `rust-toolchain.toml` file and the `cargo +<toolchain>` syntax are
+rustup features and have no effect here. Declare the minimum supported version
+as `rust-version` in `Cargo.toml` instead. Cargo keeps its caches in
+`~/.cargo`, which the container user can write.
 
 ## Installing CLI tools
 

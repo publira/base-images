@@ -78,7 +78,7 @@ jobs:
             --output "${{ runner.temp }}/corresponding-source"
 
   tools:
-    name: Test CLI installation on ${{ matrix.runner }}
+    name: Test the development image on ${{ matrix.runner }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 30
     permissions:
@@ -96,3 +96,9 @@ jobs:
         run: docker build --tag base-images-test dev
       - name: Check command resolution and offline replacement safety
         run: docker run --rm --network none -i base-images-test bash <scripts/test-tool-install.sh
+      - name: Check the Rust toolchain as the default user
+        run: |
+          set -euo pipefail
+          rust_version="$(sed -n 's/^ARG RUST_VERSION=//p' dev/Dockerfile)"
+          docker run --rm --network none -i base-images-test \
+            bash -s -- "$rust_version" <scripts/test-rust-toolchain.sh

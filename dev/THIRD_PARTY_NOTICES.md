@@ -11,6 +11,7 @@ copyright notices for the directly redistributed MIT-licensed tools follow.
 
 - GitHub CLI: Copyright (c) 2019 GitHub Inc.
 - Node.js: Copyright Node.js contributors.
+- Rust: Copyright (c) The Rust Project Contributors
 - pnpm: Copyright (c) 2015-2016 Rico Sta. Cruz and other contributors and
   Copyright (c) 2016-2026 Zoltan Kochan and other contributors
 - actionlint: Copyright (c) 2021 rhysd
@@ -30,6 +31,7 @@ copyright notices for the directly redistributed MIT-licensed tools follow.
 | Go | 1.27.5 | BSD-3-Clause | <https://github.com/golang/go/tree/go1.27.5> | <!-- renovate: datasource=golang-version depName=go -->
 | Flutter | 3.50.4 | BSD-3-Clause | <https://github.com/flutter/flutter/tree/3.50.4> | <!-- renovate: datasource=flutter-version depName=flutter -->
 | Node.js | 26.15.1 | MIT and third-party notices | <https://github.com/nodejs/node/tree/v26.15.1> | <!-- renovate: datasource=node-version depName=node -->
+| Rust | 1.100.1 | MIT OR Apache-2.0 and third-party notices | <https://github.com/rust-lang/rust/tree/1.100.1> | <!-- renovate: datasource=rust-version depName=rust -->
 
 ## Command-line tools
 
@@ -57,6 +59,14 @@ above at no charge. A copy of that source is also published beside the image as
 `ghcr.io/publira/base-images/publira-dev-corresponding-source`, tagged exactly
 like the image version it belongs to, so it remains available on equivalent
 terms for as long as that image version is offered.
+
+The Rust entry covers `rustc`, the standard library, Cargo, rustfmt, and
+Clippy, installed unmodified from one official release. Their license texts and
+the notices of the third-party code linked into them are kept under `rust`,
+`cargo`, `rustfmt`, and `clippy` in `/usr/local/share/doc`. That code includes
+crates under MPL-2.0. Their source, like that of every other bundled crate, is
+in the `rustc-<version>-src.tar.xz` archive of the same release at
+<https://static.rust-lang.org/dist/>.
 
 The Google Cloud CLI has no public source repository. Its Python source ships
 in Google's versioned release archive, linked above. The Python source is the

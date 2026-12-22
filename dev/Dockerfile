@@ -7,6 +7,8 @@ ARG GO_VERSION=1.27.5
 ARG FLUTTER_VERSION=3.50.4
 # renovate: datasource=node-version depName=node
 ARG NODE_VERSION=26.15.1
+# renovate: datasource=rust-version depName=rust
+ARG RUST_VERSION=1.100.1
 
 # CLI tools
 # renovate: datasource=github-releases depName=golangci/golangci-lint versioning=semver-coerced
@@ -70,6 +72,37 @@ RUN set -eux; \
     | tar -xJ --strip-components=1 -C /usr/local; \
   node --version; \
   go version
+
+# The standalone installer carries one release of every component, so rustc,
+# Cargo, rustfmt, and Clippy cannot drift apart, and nothing is downloaded when
+# a project runs them. The release signature is checked against the pinned
+# fingerprint of the Rust release signing key.
+RUN set -eux; \
+  arch="$(dpkg --print-architecture)"; \
+  case "$arch" in \
+    amd64) rust_target="x86_64-unknown-linux-gnu" ;; \
+    arm64) rust_target="aarch64-unknown-linux-gnu" ;; \
+    *) echo "Unsupported architecture: $arch"; exit 1 ;; \
+  esac; \
+  rust_key="108F66205EAEB0AAA8DD5E1C85AB96E6FA1BE5FE"; \
+  rust_release="rust-${RUST_VERSION}-${rust_target}"; \
+  work="$(mktemp -d)"; \
+  cd "$work"; \
+  curl -fsSL --remote-name-all \
+    "https://static.rust-lang.org/dist/${rust_release}.tar.xz" \
+    "https://static.rust-lang.org/dist/${rust_release}.tar.xz.asc" \
+    https://static.rust-lang.org/rust-key.gpg.ascii; \
+  install -d -m 0700 gnupg; \
+  gpg --homedir gnupg --batch --import rust-key.gpg.ascii; \
+  gpg --homedir gnupg --batch --assert-signer "$rust_key" \
+    --verify "${rust_release}.tar.xz.asc" "${rust_release}.tar.xz"; \
+  tar -xJf "${rust_release}.tar.xz"; \
+  "./${rust_release}/install.sh" --prefix=/usr/local --disable-ldconfig \
+    --components="rustc,rust-std-${rust_target},cargo,rustfmt-preview,clippy-preview"; \
+  cd /; \
+  rm -rf "$work"; \
+  rustc --version; \
+  cargo --version
 
 RUN flutter precache \
  && flutter --disable-analytics \
