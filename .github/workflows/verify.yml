@@ -31,16 +31,9 @@ jobs:
           shfmt_version="$(sed -n 's/^ARG SHFMT_VERSION=//p' dev/Dockerfile)"
           test -n "$shellcheck_version"
           test -n "$shfmt_version"
-          bin="${RUNNER_TEMP}/bin"
-          mkdir -p "$bin"
-          curl -fsSL "https://github.com/koalaman/shellcheck/releases/download/v${shellcheck_version}/shellcheck-v${shellcheck_version}.linux.x86_64.tar.xz" \
-            | tar -xJ -C "$bin" --strip-components=1 "shellcheck-v${shellcheck_version}/shellcheck"
-          curl -fsSL "https://github.com/mvdan/sh/releases/download/v${shfmt_version}/shfmt_v${shfmt_version}_linux_amd64" \
-            -o "${bin}/shfmt"
-          chmod 0755 "${bin}/shfmt"
-          "${bin}/shellcheck" --version | grep --quiet --fixed-strings "version: ${shellcheck_version}"
-          test "$("${bin}/shfmt" --version)" = "v${shfmt_version}"
-          printf '%s\n' "$bin" >>"$GITHUB_PATH"
+          ./dev/tool-install.sh "shellcheck@${shellcheck_version}"
+          ./dev/tool-install.sh "shfmt@${shfmt_version}"
+          printf '%s\n' "${HOME}/.local/bin" >>"$GITHUB_PATH"
 
       - name: Run ShellCheck
         run: |

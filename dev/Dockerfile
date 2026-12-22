@@ -9,14 +9,6 @@ ARG FLUTTER_VERSION=3.50.4
 ARG NODE_VERSION=26.15.1
 
 # CLI tools
-# renovate: datasource=github-releases depName=go-task/task versioning=semver-coerced
-ARG TASK_VERSION=3.55.0
-# renovate: datasource=github-releases depName=sqlc-dev/sqlc versioning=semver-coerced
-ARG SQLC_VERSION=1.31.1
-# renovate: datasource=github-releases depName=bufbuild/buf versioning=semver-coerced
-ARG BUF_VERSION=1.76.0
-# renovate: datasource=github-releases depName=golang-migrate/migrate versioning=semver-coerced
-ARG MIGRATE_VERSION=4.20.1
 # renovate: datasource=github-releases depName=golangci/golangci-lint versioning=semver-coerced
 ARG GOLANGCI_LINT_VERSION=2.16.0
 # renovate: datasource=github-releases depName=koalaman/shellcheck versioning=semver-coerced
@@ -25,12 +17,6 @@ ARG SHELLCHECK_VERSION=0.12.0
 ARG SHFMT_VERSION=3.15.0
 # renovate: datasource=github-releases depName=rhysd/actionlint versioning=semver-coerced
 ARG ACTIONLINT_VERSION=1.7.12
-# renovate: datasource=github-releases depName=wait4x/wait4x versioning=semver-coerced
-ARG WAIT4X_VERSION=3.7.3
-# renovate: datasource=github-releases depName=aquasecurity/trivy versioning=semver-coerced
-ARG TRIVY_VERSION=0.77.0
-# renovate: datasource=github-releases depName=google/osv-scanner versioning=semver-coerced
-ARG OSV_SCANNER_VERSION=2.8.0
 # renovate: datasource=github-tags depName=aws/aws-cli versioning=semver-coerced
 ARG AWS_CLI_VERSION=2.44.6
 # renovate: datasource=custom.google-cloud-cli depName=google-cloud-cli
@@ -110,17 +96,10 @@ ENV CLOUDSDK_PYTHON=/usr/bin/python3
 ENV PNPM_HOME=/home/vscode/.local/share/pnpm
 ENV PATH="/home/vscode/.local/bin:${PATH}"
 
-RUN tool-install "task@${TASK_VERSION}" \
- && tool-install "sqlc@${SQLC_VERSION}" \
- && tool-install "buf@${BUF_VERSION}" \
- && tool-install "migrate@${MIGRATE_VERSION}" \
- && tool-install "golangci-lint@${GOLANGCI_LINT_VERSION}" \
+RUN tool-install "golangci-lint@${GOLANGCI_LINT_VERSION}" \
  && tool-install "shellcheck@${SHELLCHECK_VERSION}" \
  && tool-install "shfmt@${SHFMT_VERSION}" \
- && tool-install "actionlint@${ACTIONLINT_VERSION}" \
- && tool-install "wait4x@${WAIT4X_VERSION}" \
- && tool-install "trivy@${TRIVY_VERSION}" \
- && tool-install "osv-scanner@${OSV_SCANNER_VERSION}"
+ && tool-install "actionlint@${ACTIONLINT_VERSION}"
 
 RUN tool-install "aws@${AWS_CLI_VERSION}" \
  && tool-install "gh@${GITHUB_CLI_VERSION}" \

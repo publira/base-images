@@ -7,15 +7,19 @@ This project is licensed under the [Apache License 2.0](LICENSE).
 
 ## Contents
 
-- Go development environment, Flutter SDK, PostgreSQL and Valkey clients, and
-  the Go CLIs used by the project
-- ShellCheck and shfmt for the shell scripts in Taskfiles, lifecycle hooks, and
-  CI helpers
+- Go development environment with golangci-lint, Flutter SDK, and PostgreSQL and
+  Valkey clients
+- ShellCheck and shfmt for shell scripts
 - actionlint for GitHub Actions workflows
 - Node.js with a preinstalled pnpm, AWS CLI, Google Cloud CLI, GitHub CLI,
   Codex, and Grok Build
 
 Use the image as the Dev Container `image`.
+
+CLIs that belong to one project, such as code generators, migration tools, and
+scanners, are not included. Pin them in that project's `package.json` as pnpm
+`gh-release:` dependencies, so that its Dev Container and CI run the same
+version.
 
 ## Installing CLI tools
 
@@ -29,9 +33,8 @@ tool-install grok@latest
 tool-install aws@2.44.5
 ```
 
-The image uses the same installer for `task`, `sqlc`, `buf`, `migrate`,
-`golangci-lint`, `shellcheck`, `shfmt`, `actionlint`, `wait4x`, `trivy`,
-`osv-scanner`, `aws`, `gcloud`, `gh`, `pnpm`, `codex`, and `grok`.
+The image uses the same installer for `golangci-lint`, `shellcheck`, `shfmt`,
+`actionlint`, `aws`, `gcloud`, `gh`, `pnpm`, `codex`, and `grok`.
 Commands live in `~/.local/bin`. Multi-file installations use
 `${XDG_DATA_HOME:-$HOME/.local/share}/tool-install`. pnpm still honors the
 project packageManager field. Published notices and attestations describe

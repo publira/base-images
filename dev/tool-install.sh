@@ -17,12 +17,10 @@ arch=$(dpkg --print-architecture)
 case "$arch" in
   amd64)
     machine=x86_64
-    trivy=64bit
     sdk=x86_64
     ;;
   arm64)
     machine=aarch64
-    trivy=ARM64
     sdk=arm
     ;;
   *) fail "unsupported architecture $arch" ;;
@@ -49,16 +47,6 @@ npm_latest() {
 
 flag=--version
 case "$tool" in
-  task) release go-task/task ;;
-  sqlc)
-    release sqlc-dev/sqlc
-    flag=version
-    ;;
-  buf) release bufbuild/buf ;;
-  migrate)
-    release golang-migrate/migrate
-    flag=-version
-    ;;
   golangci-lint)
     release golangci/golangci-lint
     flag=version
@@ -66,12 +54,6 @@ case "$tool" in
   shellcheck) release koalaman/shellcheck ;;
   shfmt) release mvdan/sh ;;
   actionlint) release rhysd/actionlint ;;
-  wait4x)
-    release wait4x/wait4x
-    flag=version
-    ;;
-  trivy) release aquasecurity/trivy ;;
-  osv-scanner) release google/osv-scanner ;;
   gh) release cli/cli ;;
   aws)
     if [[ $version == latest ]]; then
@@ -135,14 +117,6 @@ archive() {
 }
 
 case "$tool" in
-  task)
-    fetch https://taskfile.dev/install.sh -o install.sh
-    sh install.sh -b "$work" "v$version"
-    candidate=$work/task
-    ;;
-  sqlc) archive "sqlc_${version}_linux_$arch.tar.gz" sqlc ;;
-  buf) archive "buf-Linux-$machine.tar.gz" buf/bin/buf ;;
-  migrate) archive "migrate.linux-$arch.tar.gz" migrate ;;
   golangci-lint)
     dir=golangci-lint-$version-linux-$arch
     archive "$dir.tar.gz" "$dir/golangci-lint"
@@ -153,13 +127,6 @@ case "$tool" in
     candidate=$work/shfmt
     ;;
   actionlint) archive "actionlint_${version}_linux_$arch.tar.gz" actionlint "actionlint_${version}_checksums.txt" ;;
-  wait4x) archive "wait4x-linux-$arch.tar.gz" wait4x "wait4x-linux-$arch.tar.gz.sha256sum" ;;
-  trivy) archive "trivy_${version}_Linux-$trivy.tar.gz" trivy "trivy_${version}_checksums.txt" ;;
-  osv-scanner)
-    file=osv-scanner_linux_$arch
-    asset "$file" osv-scanner_SHA256SUMS
-    candidate=$work/$file
-    ;;
   gh)
     dir=gh_${version}_linux_$arch
     archive "$dir.tar.gz" "$dir/bin/gh"

@@ -9,10 +9,6 @@ The Apache-2.0, BSD-3-Clause, and GPL-3.0 license texts are installed beside
 this file. The MIT license text is also installed beside this file. The
 copyright notices for the directly redistributed MIT-licensed tools follow.
 
-- Task: Copyright (c) 2016 Andrey Nering
-- sqlc: Copyright (c) 2024 Riza, Inc.
-- golang-migrate: Copyright (c) 2016 Matthias Kadenbach and Copyright (c) 2018
-  Dale Hui
 - GitHub CLI: Copyright (c) 2019 GitHub Inc.
 - Node.js: Copyright Node.js contributors.
 - pnpm: Copyright (c) 2015-2016 Rico Sta. Cruz and other contributors and
@@ -39,17 +35,10 @@ copyright notices for the directly redistributed MIT-licensed tools follow.
 
 | Component | Version | License | Corresponding source |
 | --- | --- | --- | --- |
-| Task | 3.55.0 | MIT | <https://github.com/go-task/task/tree/v3.55.0> | <!-- renovate: datasource=github-releases depName=go-task/task versioning=semver-coerced -->
-| sqlc | 1.31.1 | MIT | <https://github.com/sqlc-dev/sqlc/tree/v1.31.1> | <!-- renovate: datasource=github-releases depName=sqlc-dev/sqlc versioning=semver-coerced -->
-| Buf | 1.76.0 | Apache-2.0 | <https://github.com/bufbuild/buf/tree/v1.76.0> | <!-- renovate: datasource=github-releases depName=bufbuild/buf versioning=semver-coerced -->
-| golang-migrate | 4.20.1 | MIT | <https://github.com/golang-migrate/migrate/tree/v4.20.1> | <!-- renovate: datasource=github-releases depName=golang-migrate/migrate versioning=semver-coerced -->
 | golangci-lint | 2.16.0 | GPL-3.0-only | <https://github.com/golangci/golangci-lint/tree/v2.16.0> | <!-- renovate: datasource=github-releases depName=golangci/golangci-lint versioning=semver-coerced -->
 | ShellCheck | 0.12.0 | GPL-3.0-or-later | <https://github.com/koalaman/shellcheck/tree/v0.12.0> | <!-- renovate: datasource=github-releases depName=koalaman/shellcheck versioning=semver-coerced -->
 | shfmt | 3.15.0 | BSD-3-Clause | <https://github.com/mvdan/sh/tree/v3.15.0> | <!-- renovate: datasource=github-releases depName=mvdan/sh versioning=semver-coerced -->
 | actionlint | 1.7.12 | MIT | <https://github.com/rhysd/actionlint/tree/v1.7.12> | <!-- renovate: datasource=github-releases depName=rhysd/actionlint versioning=semver-coerced -->
-| wait4x | 3.7.3 | Apache-2.0 | <https://github.com/wait4x/wait4x/tree/v3.7.3> | <!-- renovate: datasource=github-releases depName=wait4x/wait4x versioning=semver-coerced -->
-| Trivy | 0.77.0 | Apache-2.0 | <https://github.com/aquasecurity/trivy/tree/v0.77.0> | <!-- renovate: datasource=github-releases depName=aquasecurity/trivy versioning=semver-coerced -->
-| OSV-Scanner | 2.8.0 | Apache-2.0 | <https://github.com/google/osv-scanner/tree/v2.8.0> | <!-- renovate: datasource=github-releases depName=google/osv-scanner versioning=semver-coerced -->
 | AWS CLI | 2.44.6 | Apache-2.0 and third-party notices | <https://github.com/aws/aws-cli/tree/2.44.6> | <!-- renovate: datasource=github-tags depName=aws/aws-cli versioning=semver-coerced -->
 | Google Cloud CLI | 596.0.1 | Apache-2.0 and third-party notices | <https://storage.googleapis.com/cloud-sdk-release/google-cloud-cli-596.0.1-linux-arm.tar.gz> | <!-- renovate: datasource=custom.google-cloud-cli depName=google-cloud-cli -->
 | GitHub CLI | 2.108.0 | MIT | <https://github.com/cli/cli/tree/v2.108.0> | <!-- renovate: datasource=github-releases depName=cli/cli versioning=semver-coerced -->
