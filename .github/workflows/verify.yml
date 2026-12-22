@@ -22,24 +22,23 @@ jobs:
         with:
           persist-credentials: false
 
-      # The versions come from the development image rather than a second pin,
-      # so Renovate updates one place and the image and this check agree.
       - name: Install ShellCheck and shfmt
+        env:
+          # renovate: datasource=github-releases depName=koalaman/shellcheck versioning=semver-coerced
+          SHELLCHECK_VERSION: 0.12.0
+          # renovate: datasource=github-releases depName=mvdan/sh versioning=semver-coerced
+          SHFMT_VERSION: 3.15.0
         run: |
           set -euo pipefail
-          shellcheck_version="$(sed -n 's/^ARG SHELLCHECK_VERSION=//p' dev/Dockerfile)"
-          shfmt_version="$(sed -n 's/^ARG SHFMT_VERSION=//p' dev/Dockerfile)"
-          test -n "$shellcheck_version"
-          test -n "$shfmt_version"
           bin="${RUNNER_TEMP}/bin"
           mkdir -p "$bin"
-          curl -fsSL "https://github.com/koalaman/shellcheck/releases/download/v${shellcheck_version}/shellcheck-v${shellcheck_version}.linux.x86_64.tar.xz" \
-            | tar -xJ -C "$bin" --strip-components=1 "shellcheck-v${shellcheck_version}/shellcheck"
-          curl -fsSL "https://github.com/mvdan/sh/releases/download/v${shfmt_version}/shfmt_v${shfmt_version}_linux_amd64" \
+          curl -fsSL "https://github.com/koalaman/shellcheck/releases/download/v${SHELLCHECK_VERSION}/shellcheck-v${SHELLCHECK_VERSION}.linux.x86_64.tar.xz" \
+            | tar -xJ -C "$bin" --strip-components=1 "shellcheck-v${SHELLCHECK_VERSION}/shellcheck"
+          curl -fsSL "https://github.com/mvdan/sh/releases/download/v${SHFMT_VERSION}/shfmt_v${SHFMT_VERSION}_linux_amd64" \
             -o "${bin}/shfmt"
           chmod 0755 "${bin}/shfmt"
-          "${bin}/shellcheck" --version | grep --quiet --fixed-strings "version: ${shellcheck_version}"
-          test "$("${bin}/shfmt" --version)" = "v${shfmt_version}"
+          "${bin}/shellcheck" --version | grep --quiet --fixed-strings "version: ${SHELLCHECK_VERSION}"
+          test "$("${bin}/shfmt" --version)" = "v${SHFMT_VERSION}"
           printf '%s\n' "$bin" >>"$GITHUB_PATH"
 
       - name: Run ShellCheck

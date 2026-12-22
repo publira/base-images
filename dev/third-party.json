@@ -27,42 +27,6 @@
     "correspondingSource": false
   },
   {
-    "component": "Task",
-    "buildArg": "TASK_VERSION",
-    "section": "Command-line tools",
-    "license": "MIT",
-    "sourceRepository": "https://github.com/go-task/task",
-    "sourceTag": "v{version}",
-    "correspondingSource": false
-  },
-  {
-    "component": "sqlc",
-    "buildArg": "SQLC_VERSION",
-    "section": "Command-line tools",
-    "license": "MIT",
-    "sourceRepository": "https://github.com/sqlc-dev/sqlc",
-    "sourceTag": "v{version}",
-    "correspondingSource": false
-  },
-  {
-    "component": "Buf",
-    "buildArg": "BUF_VERSION",
-    "section": "Command-line tools",
-    "license": "Apache-2.0",
-    "sourceRepository": "https://github.com/bufbuild/buf",
-    "sourceTag": "v{version}",
-    "correspondingSource": false
-  },
-  {
-    "component": "golang-migrate",
-    "buildArg": "MIGRATE_VERSION",
-    "section": "Command-line tools",
-    "license": "MIT",
-    "sourceRepository": "https://github.com/golang-migrate/migrate",
-    "sourceTag": "v{version}",
-    "correspondingSource": false
-  },
-  {
     "component": "golangci-lint",
     "buildArg": "GOLANGCI_LINT_VERSION",
     "section": "Command-line tools",
@@ -72,56 +36,11 @@
     "correspondingSource": true
   },
   {
-    "component": "ShellCheck",
-    "buildArg": "SHELLCHECK_VERSION",
-    "section": "Command-line tools",
-    "license": "GPL-3.0-or-later",
-    "sourceRepository": "https://github.com/koalaman/shellcheck",
-    "sourceTag": "v{version}",
-    "correspondingSource": true
-  },
-  {
-    "component": "shfmt",
-    "buildArg": "SHFMT_VERSION",
-    "section": "Command-line tools",
-    "license": "BSD-3-Clause",
-    "sourceRepository": "https://github.com/mvdan/sh",
-    "sourceTag": "v{version}",
-    "correspondingSource": false
-  },
-  {
     "component": "actionlint",
     "buildArg": "ACTIONLINT_VERSION",
     "section": "Command-line tools",
     "license": "MIT",
     "sourceRepository": "https://github.com/rhysd/actionlint",
-    "sourceTag": "v{version}",
-    "correspondingSource": false
-  },
-  {
-    "component": "wait4x",
-    "buildArg": "WAIT4X_VERSION",
-    "section": "Command-line tools",
-    "license": "Apache-2.0",
-    "sourceRepository": "https://github.com/wait4x/wait4x",
-    "sourceTag": "v{version}",
-    "correspondingSource": false
-  },
-  {
-    "component": "Trivy",
-    "buildArg": "TRIVY_VERSION",
-    "section": "Command-line tools",
-    "license": "Apache-2.0",
-    "sourceRepository": "https://github.com/aquasecurity/trivy",
-    "sourceTag": "v{version}",
-    "correspondingSource": false
-  },
-  {
-    "component": "OSV-Scanner",
-    "buildArg": "OSV_SCANNER_VERSION",
-    "section": "Command-line tools",
-    "license": "Apache-2.0",
-    "sourceRepository": "https://github.com/google/osv-scanner",
     "sourceTag": "v{version}",
     "correspondingSource": false
   },
