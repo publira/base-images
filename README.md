@@ -9,6 +9,7 @@ This project is licensed under the [Apache License 2.0](LICENSE).
 
 - Go development environment with golangci-lint, Flutter SDK, and PostgreSQL and
   Valkey clients
+- ShellCheck and shfmt for shell scripts
 - actionlint for GitHub Actions workflows
 - Node.js with a preinstalled pnpm, AWS CLI, Google Cloud CLI, GitHub CLI,
   Codex, and Grok Build
@@ -32,8 +33,8 @@ tool-install grok@latest
 tool-install aws@2.44.5
 ```
 
-The image uses the same installer for `golangci-lint`, `actionlint`, `aws`,
-`gcloud`, `gh`, `pnpm`, `codex`, and `grok`.
+The image uses the same installer for `golangci-lint`, `shellcheck`, `shfmt`,
+`actionlint`, `aws`, `gcloud`, `gh`, `pnpm`, `codex`, and `grok`.
 Commands live in `~/.local/bin`. Multi-file installations use
 `${XDG_DATA_HOME:-$HOME/.local/share}/tool-install`. pnpm still honors the
 project packageManager field. Published notices and attestations describe

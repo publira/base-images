@@ -36,6 +36,8 @@ copyright notices for the directly redistributed MIT-licensed tools follow.
 | Component | Version | License | Corresponding source |
 | --- | --- | --- | --- |
 | golangci-lint | 2.16.0 | GPL-3.0-only | <https://github.com/golangci/golangci-lint/tree/v2.16.0> | <!-- renovate: datasource=github-releases depName=golangci/golangci-lint versioning=semver-coerced -->
+| ShellCheck | 0.12.0 | GPL-3.0-or-later | <https://github.com/koalaman/shellcheck/tree/v0.12.0> | <!-- renovate: datasource=github-releases depName=koalaman/shellcheck versioning=semver-coerced -->
+| shfmt | 3.15.0 | BSD-3-Clause | <https://github.com/mvdan/sh/tree/v3.15.0> | <!-- renovate: datasource=github-releases depName=mvdan/sh versioning=semver-coerced -->
 | actionlint | 1.7.12 | MIT | <https://github.com/rhysd/actionlint/tree/v1.7.12> | <!-- renovate: datasource=github-releases depName=rhysd/actionlint versioning=semver-coerced -->
 | AWS CLI | 2.44.6 | Apache-2.0 and third-party notices | <https://github.com/aws/aws-cli/tree/2.44.6> | <!-- renovate: datasource=github-tags depName=aws/aws-cli versioning=semver-coerced -->
 | Google Cloud CLI | 596.0.1 | Apache-2.0 and third-party notices | <https://storage.googleapis.com/cloud-sdk-release/google-cloud-cli-596.0.1-linux-arm.tar.gz> | <!-- renovate: datasource=custom.google-cloud-cli depName=google-cloud-cli -->
@@ -49,9 +51,9 @@ copyright notices for the directly redistributed MIT-licensed tools follow.
 | Codex | 0.179.0 | Apache-2.0 and third-party notices | <https://github.com/openai/codex/tree/rust-v0.179.0> | <!-- renovate: datasource=npm depName=@openai/codex -->
 | Grok Build | 1.0.116 | Apache-2.0 and third-party notices | <https://github.com/xai-org/grok-build> | <!-- renovate: datasource=npm depName=@xai-official/grok -->
 
-`golangci-lint` is distributed as an unmodified, separate GPL-3.0 program. Its
-exact Corresponding Source is available at the versioned URL above at no charge.
-A copy of that source is also published beside the image as
+`golangci-lint` and ShellCheck are distributed as unmodified, separate GPL-3.0
+programs. Their exact Corresponding Source is available at the versioned URLs
+above at no charge. A copy of that source is also published beside the image as
 `ghcr.io/publira/base-images/publira-dev-corresponding-source`, tagged exactly
 like the image version it belongs to, so it remains available on equivalent
 terms for as long as that image version is offered.

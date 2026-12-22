@@ -51,6 +51,8 @@ case "$tool" in
     release golangci/golangci-lint
     flag=version
     ;;
+  shellcheck) release koalaman/shellcheck ;;
+  shfmt) release mvdan/sh ;;
   actionlint) release rhysd/actionlint ;;
   gh) release cli/cli ;;
   aws)
@@ -118,6 +120,11 @@ case "$tool" in
   golangci-lint)
     dir=golangci-lint-$version-linux-$arch
     archive "$dir.tar.gz" "$dir/golangci-lint"
+    ;;
+  shellcheck) archive "shellcheck-v$version.linux.$machine.tar.xz" "shellcheck-v$version/shellcheck" ;;
+  shfmt)
+    fetch "$base/shfmt_v${version}_linux_$arch" -o shfmt
+    candidate=$work/shfmt
     ;;
   actionlint) archive "actionlint_${version}_linux_$arch.tar.gz" actionlint "actionlint_${version}_checksums.txt" ;;
   gh)

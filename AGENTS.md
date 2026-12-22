@@ -24,9 +24,9 @@ only what is committed to the repository or posted to GitHub.
 - Describe every redistributed tool in `<image>/third-party.json`. The build
   argument, license, and upstream source location live there, and
   `THIRD_PARTY_NOTICES.md` and the image copy are updated in the same change.
-  `golangci-lint` is GPL-3.0: retain the license text, keep a precise
-  Corresponding Source URL, and keep `correspondingSource` set so the
-  publishing workflow mirrors its source beside the image.
+  `golangci-lint` and ShellCheck are GPL-3.0: retain the license text, keep a
+  precise Corresponding Source URL, and keep `correspondingSource` set so the
+  publishing workflow mirrors their source beside the image.
 - The three tables in `<image>/THIRD_PARTY_NOTICES.md` are generated from that
   manifest and the Dockerfile. Run
   `./scripts/check-third-party-notices.sh --write` instead of editing a row by
@@ -56,9 +56,8 @@ npx --yes @devcontainers/cli read-configuration --workspace-folder .
 ```
 
 After changing a shell script, lint and format-check it with the ShellCheck and
-shfmt versions that `.github/workflows/verify.yml` pins. The image does not
-carry either tool. shfmt takes its style from `.editorconfig`, so pass it no
-flags:
+shfmt versions that `dev/Dockerfile` pins. The `Verify` workflow reads the same
+versions, and shfmt takes its style from `.editorconfig`, so pass it no flags:
 
 ```sh
 shellcheck $(shfmt --find .)

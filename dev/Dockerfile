@@ -11,6 +11,10 @@ ARG NODE_VERSION=26.15.1
 # CLI tools
 # renovate: datasource=github-releases depName=golangci/golangci-lint versioning=semver-coerced
 ARG GOLANGCI_LINT_VERSION=2.16.0
+# renovate: datasource=github-releases depName=koalaman/shellcheck versioning=semver-coerced
+ARG SHELLCHECK_VERSION=0.12.0
+# renovate: datasource=github-releases depName=mvdan/sh versioning=semver-coerced
+ARG SHFMT_VERSION=3.15.0
 # renovate: datasource=github-releases depName=rhysd/actionlint versioning=semver-coerced
 ARG ACTIONLINT_VERSION=1.7.12
 # renovate: datasource=github-tags depName=aws/aws-cli versioning=semver-coerced
@@ -93,6 +97,8 @@ ENV PNPM_HOME=/home/vscode/.local/share/pnpm
 ENV PATH="/home/vscode/.local/bin:${PATH}"
 
 RUN tool-install "golangci-lint@${GOLANGCI_LINT_VERSION}" \
+ && tool-install "shellcheck@${SHELLCHECK_VERSION}" \
+ && tool-install "shfmt@${SHFMT_VERSION}" \
  && tool-install "actionlint@${ACTIONLINT_VERSION}"
 
 RUN tool-install "aws@${AWS_CLI_VERSION}" \
