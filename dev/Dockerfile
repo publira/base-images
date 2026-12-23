@@ -20,7 +20,7 @@ ARG SHFMT_VERSION=3.15.0
 # renovate: datasource=github-releases depName=rhysd/actionlint versioning=semver-coerced
 ARG ACTIONLINT_VERSION=1.7.12
 # renovate: datasource=github-tags depName=aws/aws-cli versioning=semver-coerced
-ARG AWS_CLI_VERSION=2.44.7
+ARG AWS_CLI_VERSION=2.44.8
 # renovate: datasource=custom.google-cloud-cli depName=google-cloud-cli
 ARG GCLOUD_VERSION=596.0.1
 # renovate: datasource=github-releases depName=cli/cli versioning=semver-coerced

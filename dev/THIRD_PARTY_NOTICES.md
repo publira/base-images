@@ -41,7 +41,7 @@ copyright notices for the directly redistributed MIT-licensed tools follow.
 | ShellCheck | 0.12.0 | GPL-3.0-or-later | <https://github.com/koalaman/shellcheck/tree/v0.12.0> | <!-- renovate: datasource=github-releases depName=koalaman/shellcheck versioning=semver-coerced -->
 | shfmt | 3.15.0 | BSD-3-Clause | <https://github.com/mvdan/sh/tree/v3.15.0> | <!-- renovate: datasource=github-releases depName=mvdan/sh versioning=semver-coerced -->
 | actionlint | 1.7.12 | MIT | <https://github.com/rhysd/actionlint/tree/v1.7.12> | <!-- renovate: datasource=github-releases depName=rhysd/actionlint versioning=semver-coerced -->
-| AWS CLI | 2.44.7 | Apache-2.0 and third-party notices | <https://github.com/aws/aws-cli/tree/2.44.7> | <!-- renovate: datasource=github-tags depName=aws/aws-cli versioning=semver-coerced -->
+| AWS CLI | 2.44.8 | Apache-2.0 and third-party notices | <https://github.com/aws/aws-cli/tree/2.44.8> | <!-- renovate: datasource=github-tags depName=aws/aws-cli versioning=semver-coerced -->
 | Google Cloud CLI | 596.0.1 | Apache-2.0 and third-party notices | <https://storage.googleapis.com/cloud-sdk-release/google-cloud-cli-596.0.1-linux-arm.tar.gz> | <!-- renovate: datasource=custom.google-cloud-cli depName=google-cloud-cli -->
 | GitHub CLI | 2.108.0 | MIT | <https://github.com/cli/cli/tree/v2.108.0> | <!-- renovate: datasource=github-releases depName=cli/cli versioning=semver-coerced -->
 | pnpm | 12.30.1 | MIT | <https://github.com/pnpm/pnpm/tree/v12.30.1> | <!-- renovate: datasource=npm depName=pnpm -->
