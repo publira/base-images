@@ -31,7 +31,7 @@ copyright notices for the directly redistributed MIT-licensed tools follow.
 | Go | 1.27.5 | BSD-3-Clause | <https://github.com/golang/go/tree/go1.27.5> | <!-- renovate: datasource=golang-version depName=go -->
 | Flutter | 3.50.4 | BSD-3-Clause | <https://github.com/flutter/flutter/tree/3.50.4> | <!-- renovate: datasource=flutter-version depName=flutter -->
 | Node.js | 26.15.1 | MIT and third-party notices | <https://github.com/nodejs/node/tree/v26.15.1> | <!-- renovate: datasource=node-version depName=node -->
-| Rust | 1.100.1 | MIT OR Apache-2.0 and third-party notices | <https://github.com/rust-lang/rust/tree/1.100.1> | <!-- renovate: datasource=rust-version depName=rust -->
+| Rust | 1.101.0 | MIT OR Apache-2.0 and third-party notices | <https://github.com/rust-lang/rust/tree/1.101.0> | <!-- renovate: datasource=rust-version depName=rust -->
 
 ## Command-line tools
 
