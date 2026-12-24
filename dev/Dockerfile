@@ -8,7 +8,7 @@ ARG FLUTTER_VERSION=3.50.4
 # renovate: datasource=node-version depName=node
 ARG NODE_VERSION=26.15.1
 # renovate: datasource=rust-version depName=rust
-ARG RUST_VERSION=1.100.1
+ARG RUST_VERSION=1.101.0
 
 # CLI tools
 # renovate: datasource=github-releases depName=golangci/golangci-lint versioning=semver-coerced
