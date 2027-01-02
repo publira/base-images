@@ -34,13 +34,9 @@ ARG CODEX_VERSION=0.180.0
 # renovate: datasource=npm depName=@xai-official/grok
 ARG GROK_VERSION=1.0.122
 
-# libvips-dev brings libheif with its decoder plugins only. The aomenc plugin
-# lets libvips encode AVIF, which publira server's image delivery serves to
-# every current browser, as the production publira image does.
 RUN apt-get update && export DEBIAN_FRONTEND=noninteractive \
  && apt-get -y install --no-install-recommends postgresql-client valkey-tools \
-    clang cmake ninja-build pkg-config libgtk-3-dev libvips-dev \
-    libheif-plugin-aomenc unzip xz-utils python3 jq
+    clang cmake ninja-build pkg-config libgtk-3-dev unzip xz-utils python3 jq
 
 RUN set -eux; \
   arch="$(dpkg --print-architecture)"; \
